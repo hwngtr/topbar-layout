@@ -19,6 +19,13 @@ import {
 const ZONE_OPTIONS = ['default', ...BOX_NAMES];
 const ZONE_LABELS = ['Default', 'Left', 'Center', 'Right'];
 
+function escapeMarkup(text) {
+    return String(text ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+}
+
 function blankConfig() {
     return {
         box: 'default',
@@ -83,7 +90,7 @@ export default class TopBarLayoutPreferences extends ExtensionPreferences {
 
         overviewGroup.add(new Adw.ActionRow({
             title: 'Just Perfection users',
-            subtitle: 'If you pin Clock & Calendar here, set Just Perfection’s Clock Menu Position to Center (default) so the two extensions do not compete.',
+            subtitle: escapeMarkup('If you pin Clock & Calendar here, set Just Perfection’s Clock Menu Position to Center (default) so the two extensions do not compete.'),
         }));
 
         const loadConfigs = () => parseConfigs(settings.get_string('item-configs'));
@@ -130,8 +137,8 @@ export default class TopBarLayoutPreferences extends ExtensionPreferences {
             const initial = currentCfg ?? blankConfig();
 
             const row = new Adw.ExpanderRow({
-                title: item ? item.label : key,
-                subtitle: formatItemSubtitle(currentItem, currentCfg, key),
+                title: escapeMarkup(item ? item.label : key),
+                subtitle: escapeMarkup(formatItemSubtitle(currentItem, currentCfg, key)),
                 expanded: expandedKeys.has(key),
             });
 
@@ -209,7 +216,7 @@ export default class TopBarLayoutPreferences extends ExtensionPreferences {
 
             let syncing = false;
             const refreshSubtitle = () => {
-                row.subtitle = formatItemSubtitle(currentItem, currentCfg, key);
+                row.subtitle = escapeMarkup(formatItemSubtitle(currentItem, currentCfg, key));
             };
 
             rowUpdaters.set(key, (latestItem, latestCfg) => {

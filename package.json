@@ -1,6 +1,6 @@
 {
   "name": "topbar-layout",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "private": true,
   "type": "module",
   "description": "GNOME Shell extension to customize the position, spacing, and visibility of every top bar indicator.",
