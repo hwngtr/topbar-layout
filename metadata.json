@@ -1,0 +1,9 @@
+{
+  "uuid": "topbar-layout@hwngtr.github.io",
+  "name": "Top Bar Layout",
+  "description": "Customize every GNOME top bar indicator: move it to the left, center, or right zone, pin its exact position, adjust horizontal spacing, or hide it.",
+  "shell-version": ["45", "46", "47", "48", "49", "50", "51"],
+  "settings-schema": "org.gnome.shell.extensions.topbar-layout",
+  "url": "https://github.com/hwngtr/topbar-layout",
+  "version": 2
+}

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist>
+  <schema id="org.gnome.shell.extensions.topbar-layout" path="/org/gnome/shell/extensions/topbar-layout/">
+    <key name="item-configs" type="s">
+      <default>'{}'</default>
+      <summary>Per-item top bar layout overrides</summary>
+      <description>JSON map of stable panel item keys to { box, offset, marginLeft, marginRight, hidden }.</description>
+    </key>
+    <key name="detected-items" type="s">
+      <default>'[]'</default>
+      <summary>Currently detected top bar items</summary>
+      <description>JSON list populated by the extension with live top bar indicators and their current layout.</description>
+    </key>
+    <key name="rescan-request" type="i">
+      <default>0</default>
+      <summary>Rescan request counter</summary>
+      <description>Incremented by preferences to ask the running extension to rescan top bar items.</description>
+    </key>
+  </schema>
+</schemalist>

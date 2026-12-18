@@ -1,0 +1,10 @@
+# Compiled GSettings schema (built by scripts/build.sh)
+schemas/gschemas.compiled
+
+# Build output
+dist/
+
+# Node / editor cruft
+node_modules/
+*.log
+.DS_Store
